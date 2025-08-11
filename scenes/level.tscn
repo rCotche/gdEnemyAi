@@ -27,3 +27,19 @@ shadow_enabled = true
 [node name="Player" parent="." instance=ExtResource("1_w7c3h")]
 
 [node name="Enemy" parent="." instance=ExtResource("2_w8frs")]
+
+[node name="PatrolingPoints" type="Node3D" parent="."]
+
+[node name="Point" type="Marker3D" parent="PatrolingPoints"]
+
+[node name="Point2" type="Marker3D" parent="PatrolingPoints"]
+
+[node name="Point3" type="Marker3D" parent="PatrolingPoints"]
+
+[node name="Point4" type="Marker3D" parent="PatrolingPoints"]
+
+[node name="ResetGuardRotation" type="Node3D" parent="."]
+
+[node name="Marker3D" type="Marker3D" parent="ResetGuardRotation"]
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]

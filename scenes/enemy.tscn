@@ -1,10 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://da0xpnpf0bap7"]
+[gd_scene load_steps=6 format=3 uid="uid://da0xpnpf0bap7"]
 
 [ext_resource type="Script" uid="uid://bl65nc070aplb" path="res://scripts/enemy.gd" id="1_7p1mj"]
+[ext_resource type="ArrayMesh" uid="uid://uclhfxhcylyq" path="res://models/enemy_fov.obj" id="2_md0e3"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_md0e3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4ra3w"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_md0e3"]
+points = PackedVector3Array(-1.98661, -1.97895, 3.99429, 1.97128, -1.97895, 3.99429, -1.98661, 1.99388, 3.99429, -0.500075, -0.500268, -0.5, 0.499858, -0.500268, -0.5, 1.97128, 1.99388, 3.99429, -0.500075, 0.499647, -0.5, 0.499858, 0.499647, -0.5)
 
 [node name="Enemy" type="CharacterBody3D"]
 script = ExtResource("1_7p1mj")
@@ -14,3 +18,13 @@ mesh = SubResource("CapsuleMesh_md0e3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape3D_4ra3w")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.953857)
+mesh = ExtResource("2_md0e3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.953857)
+shape = SubResource("ConvexPolygonShape3D_md0e3")
